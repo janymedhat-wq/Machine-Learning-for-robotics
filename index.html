@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="robotics.png">
+  <script type="text/javascript" async
+    src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js?config=TeX-MML-AM_CHTML">
+  </script>
+  
+  <title>Machine Learning in Robotics: Perception & Control - Book</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; display: flex; }
+    header { background:rgb(128, 0, 128); color: white; padding: 10px; text-align: center; }
+    #sidebar { width: 250px; background: #f4f4f4; padding: 10px; height: 100vh; overflow-y: auto; }
+    #content { flex: 1; padding: 20px; }
+    a { text-decoration: none; color: #003366; display: block; margin: 5px 0; }
+    a:hover { text-decoration: underline; }
+    img { max-width: 150px; margin: 10px auto; display: block; }
+    .chapter { margin-bottom: 40px; }
+  </style>
+</head>
+<body>
+  <div id="sidebar">
+    <img src="robotics.png" alt="Book Cover">
+   <p><i>Machine Learning for Robotics: Perception & Control</i></p>
+
+    <p><strong>Author: Medhat ullah</strong></p>
+    <nav>
+     <a href="#ch1">1. Introduction to Machine Learning in Robotics</a>
+<a href="#ch2">2. Mathematical Foundations: Linear Algebra and Probability</a>
+<a href="#ch3">3. Perception in Robotics: Sensors and Data Processing</a>
+<a href="#ch4">4. Computer Vision for Robots</a>
+<a href="#ch5">5. Control Theory and Reinforcement Learning</a>
+<a href="#ch6">6. Robot Kinematics and Dynamics</a>
+<a href="#ch7">7. Motion Planning and Navigation</a>
+<a href="#ch8">8. Learning-based Robot Manipulation</a>
+<a href="#ch9">9. Multi-Robot Systems and Coordination</a>
+<a href="#ch10">10. Safety, Ethics, and Human-Robot Interaction</a>
+<a href="#ch11">11. Worked Examples and Exercises</a>
+<a href="#ch12">12. Computational Tools and Simulation in Robotics</a>
+
+
+   
+    </nav>
+  </div>
+
+  <div id="content">
+    <header>
+      <h1>Machine Learning in Robotics: Perception & Control</h1>
+      <p>Author: Medhat Ullah</p>
+    </header>
+    <br>
+<h2 id="ch1">1. Introduction to Machine Learning in Robotics</h2>
+  <p id="ch1">
+<b>Chapter 1: Introduction to Machine Learning in Robotics</b><br><br>
+Machine learning has revolutionized the way robots perceive and interact with their environment. Traditionally, robotics relied heavily on pre-programmed rules and deterministic algorithms. However, the real world is full of uncertainty and variability, which classical methods struggle to handle. Machine learning provides a framework where robots can learn patterns from data, adapt to new situations, and improve performance over time.<br><br>
+In perception tasks, robots use sensors such as cameras, LiDAR, and IMUs to gather raw data. Machine learning techniques allow the robot to transform this raw data into meaningful representations. For example, in object recognition, a neural network might learn a mapping <br>
+$$f_\theta: \mathbb{R}^{H \times W \times C} \rightarrow \mathbb{R}^K$$ 
+where $H$, $W$, and $C$ are the height, width, and channels of the input image, $K$ is the number of object classes, and $\theta$ represents the learnable parameters of the network.<br><br>
+Control in robotics is another area where learning plays a crucial role. Instead of designing controllers manually, reinforcement learning (RL) allows the robot to learn optimal policies through trial and error. An RL agent seeks to maximize a cumulative reward:
+$$\pi^* = \arg\max_\pi \mathbb{E}\left[\sum_{t=0}^\infty \gamma^t r_t \right],$$
+where $\pi$ is the policy, $r_t$ is the reward at time $t$, and $\gamma \in [0,1]$ is the discount factor. This framework enables robots to handle complex, high-dimensional tasks like manipulation, locomotion, and multi-agent coordination.<br><br>
+The convergence of perception and control through learning opens the door for adaptive and intelligent robots capable of performing tasks previously thought impossible. Throughout this book, we will explore these techniques in detail, from fundamental concepts to practical implementations.
+</p>
+
+<p id="ch2">
+<b>Chapter 2: Mathematical Foundations: Linear Algebra and Probability</b><br><br>
+Machine learning in robotics relies heavily on mathematical concepts. Two pillars underpin most algorithms: linear algebra and probability theory. Understanding these is essential for designing and analyzing learning systems.<br><br>
+Linear algebra provides the tools to manipulate high-dimensional data, represent transformations, and model dynamics. A robot’s state, for instance, can be represented as a vector:
+$$\mathbf{x} = \begin{bmatrix} x \\ y \\ z \\ \phi \\ \theta \\ \psi \end{bmatrix},$$
+where $(x, y, z)$ represents position and $(\phi, \theta, \psi)$ represents orientation in Euler angles. Transformations between frames can be expressed as matrices:
+$$\mathbf{x}_{world} = \mathbf{T}_{robot\rightarrow world} \mathbf{x}_{robot},$$
+where $\mathbf{T}_{robot\rightarrow world} \in \mathbb{R}^{4 \times 4}$ is a homogeneous transformation matrix combining rotation and translation.<br><br>
+Probability theory is the language of uncertainty. Sensors are noisy, environments are unpredictable, and learning is inherently statistical. A robot’s belief about its state can be expressed as a probability distribution:
+$$p(\mathbf{x}_t | \mathbf{z}_{1:t}, \mathbf{u}_{1:t-1})$$
+where $\mathbf{z}_{1:t}$ are sensor measurements and $\mathbf{u}_{1:t-1}$ are control inputs. Recursive Bayesian estimation updates beliefs over time:
+$$p(\mathbf{x}_t | \mathbf{z}_{1:t}) = \eta \, p(\mathbf{z}_t | \mathbf{x}_t) \int p(\mathbf{x}_t | \mathbf{x}_{t-1}, \mathbf{u}_{t-1}) p(\mathbf{x}_{t-1} | \mathbf{z}_{1:t-1}) \, d\mathbf{x}_{t-1},$$
+where $\eta$ is a normalization constant ensuring probabilities sum to one.<br><br>
+These mathematical tools form the backbone of many machine learning algorithms in robotics, from supervised perception networks to reinforcement learning-based controllers. In the upcoming chapters, we will see them applied to real-world robotic problems, bridging theory and practice.
+</p>
+<p id="ch3">
+<b>Chapter 3: Perception in Robotics: Sensors and Data Processing</b><br><br>
+Perception is fundamental for a robot to understand its environment. Robots rely on sensors such as cameras, LiDAR, radar, IMUs, and tactile sensors to acquire information about the world. Each sensor has strengths and limitations: for example, cameras provide rich visual data but are sensitive to lighting, while LiDAR measures distances precisely but at lower resolution.<br><br>
+A robot’s state $\mathbf{x}_t$ is estimated from noisy measurements $\mathbf{z}_t$ using probabilistic methods. The **Kalman filter** is widely used for linear Gaussian systems:
+
+\[
+\hat{\mathbf{x}}_t = \mathbf{A}\hat{\mathbf{x}}_{t-1} + \mathbf{B}\mathbf{u}_{t-1} + 
+\mathbf{K}_t (\mathbf{z}_t - \mathbf{H}\hat{\mathbf{x}}_t^-),
+\]
+
+where $\mathbf{K}_t$ is the Kalman gain, $\mathbf{A}$ the state transition, $\mathbf{B}$ maps controls $\mathbf{u}_{t-1}$, and $\mathbf{H}$ is the observation matrix.<br><br>
+For non-linear systems, the **Extended Kalman Filter (EKF)** linearizes the dynamics around the current estimate:
+
+\[
+\mathbf{x}_t \approx f(\hat{\mathbf{x}}_{t-1}, \mathbf{u}_{t-1}) + \mathbf{w}_{t-1}, \quad
+\mathbf{z}_t \approx h(\hat{\mathbf{x}}_t) + \mathbf{v}_t,
+\]
+
+with process noise $\mathbf{w}_{t-1}$ and measurement noise $\mathbf{v}_t$. Sensor fusion combines multiple modalities to reduce uncertainty:
+
+\[
+p(\mathbf{x}_t \mid \mathbf{z}_t^1, \mathbf{z}_t^2, \dots) \propto 
+p(\mathbf{x}_t) \prod_i p(\mathbf{z}_t^i \mid \mathbf{x}_t).
+\]
+
+This enables robots to integrate visual, tactile, and inertial data for a coherent perception of the environment.
+</p>
+
+<p id="ch4">
+<b>Chapter 4: Computer Vision for Robots</b><br><br>
+Computer vision enables robots to interpret images and videos. Cameras generate high-dimensional data $\mathbf{I} \in \mathbb{R}^{H \times W \times C}$, which is processed to detect objects, recognize patterns, and infer depth.<br><br>
+**Convolutional Neural Networks (CNNs)** are key for feature extraction:
+
+\[
+\mathbf{F}^{(l+1)} = \sigma(\mathbf{W}^{(l)} * \mathbf{F}^{(l)} + \mathbf{b}^{(l)}),
+\]
+
+where $*$ denotes convolution, $\mathbf{F}^{(l)}$ is the feature map at layer $l$, and $\sigma$ is an activation function. Hierarchical features capture edges, textures, and high-level object representations.<br><br>
+For depth estimation, stereo cameras use disparity $d(x,y)$:
+
+\[
+d(x,y) = x_L - x_R, \quad Z(x,y) = \frac{f \cdot b}{d(x,y)},
+\]
+
+where $f$ is the focal length, $b$ the baseline, and $Z$ the depth. Semantic segmentation predicts class probabilities for each pixel:
+
+\[
+p(y=k \mid \mathbf{I}_{ij}) = \mathbf{P}_{ijk}, \quad i=1,\dots,H, j=1,\dots,W.
+\]
+
+Advanced techniques like **SLAM (Simultaneous Localization and Mapping)** integrate vision and sensor data to construct maps while tracking the robot’s position.
+</p>
+
+<p id="ch5">
+<b>Chapter 5: Control Theory and Reinforcement Learning</b><br><br>
+<video src="network.mp4" controls="all" style="margin: 20px;"></video><br>
+<i><mark>Computer vision uses real-time machine Learning alogorithms.</mark></i><br> 
+Control enables robots to act upon perception data. Classical controllers like PID regulate states:
+
+\[
+\mathbf{u}(t) = K_p (\mathbf{x}_d - \mathbf{x}(t)) + K_i \int_0^t (\mathbf{x}_d - \mathbf{x}(\tau)) d\tau + K_d \frac{d}{dt}(\mathbf{x}_d - \mathbf{x}(t)).
+\]
+
+Modern approaches use **reinforcement learning (RL)**, where a policy $\pi_\theta$ maps states $\mathbf{s}$ to actions $\mathbf{u}$ to maximize cumulative reward:
+
+\[
+J(\theta) = \mathbb{E}_{\pi_\theta} \left[ \sum_{t=0}^{T} \gamma^t r_t \right], \quad
+\nabla_\theta J(\theta) = \mathbb{E}_{\pi_\theta} \left[ \nabla_\theta \log \pi_\theta(\mathbf{u}_t|\mathbf{s}_t) R_t \right].
+\]
+
+**Model Predictive Control (MPC)** optimizes actions over a horizon $H$:
+
+\[
+\min_{\mathbf{u}_{0:H-1}} \sum_{t=0}^{H-1} \ell(\mathbf{x}_t, \mathbf{u}_t), \quad 
+\text{s.t. } \mathbf{x}_{t+1} = f(\mathbf{x}_t, \mathbf{u}_t),
+\]
+
+allowing integration of learned models or dynamics uncertainties.
+</p>
+
+<p id="ch6">
+<b>Chapter 6: Robot Kinematics and Dynamics</b><br><br>
+Kinematics studies motion without considering forces. A robot’s joint configuration is $\mathbf{q} \in \mathbb{R}^n$, and the end-effector position $\mathbf{x} \in \mathbb{R}^3$ is given by the forward kinematics function:
+
+\[
+\mathbf{x} = f(\mathbf{q}).
+\]
+
+The Jacobian $\mathbf{J}(\mathbf{q})$ relates joint velocities to end-effector velocities:
+
+\[
+\dot{\mathbf{x}} = \mathbf{J}(\mathbf{q}) \dot{\mathbf{q}}.
+\]
+
+Dynamics considers forces and torques:
+
+\[
+\mathbf{M}(\mathbf{q}) \ddot{\mathbf{q}} + \mathbf{C}(\mathbf{q}, \dot{\mathbf{q}}) \dot{\mathbf{q}} + \mathbf{G}(\mathbf{q}) = \boldsymbol{\tau},
+\]
+
+with $\mathbf{M}$ the mass matrix, $\mathbf{C}$ Coriolis terms, $\mathbf{G}$ gravity, and $\boldsymbol{\tau}$ the control torques. Inverse dynamics computes required torques for a desired trajectory:
+
+\[
+\boldsymbol{\tau} = \mathbf{M}(\mathbf{q}) \ddot{\mathbf{q}}_d + \mathbf{C}(\mathbf{q}, \dot{\mathbf{q}}) \dot{\mathbf{q}}_d + \mathbf{G}(\mathbf{q}).
+\]
+</p>
+
+<p id="ch7">
+<b>Chapter 7: Motion Planning and Navigation</b><br><br>
+Motion planning finds feasible paths from start to goal while avoiding obstacles. Let the robot’s state be $\mathbf{x} \in \mathcal{X}$ and obstacles occupy $\mathcal{X}_\text{obs}$. The planner searches for a path $\tau: [0,T] \to \mathcal{X}_\text{free}$ such that:
+
+\[
+\tau(0) = \mathbf{x}_\text{start}, \quad \tau(T) = \mathbf{x}_\text{goal}, \quad \tau(t) \notin \mathcal{X}_\text{obs}.
+\]
+
+Graph-based planners like A* discretize the environment, while sampling-based planners like **RRT (Rapidly-exploring Random Tree)** sample states randomly:
+
+\[
+\mathbf{x}_\text{rand} \sim \text{Uniform}(\mathcal{X}_\text{free}), \quad \mathbf{x}_\text{nearest} = \arg\min_{\mathbf{x} \in \text{Tree}} \|\mathbf{x} - \mathbf{x}_\text{rand}\|.
+\]
+
+Navigation combines planning with localization, often solved probabilistically using **particle filters** or **Kalman filters** to estimate the robot’s position $\mathbf{x}_t$ from sensor data. The control law then tracks the planned path:
+
+\[
+\mathbf{u}_t = K_p (\mathbf{x}_\text{desired}(t) - \hat{\mathbf{x}}_t) + K_d (\dot{\mathbf{x}}_\text{desired}(t) - \dot{\hat{\mathbf{x}}}_t).
+\]
+
+Integrating perception, planning, and control enables autonomous navigation in dynamic and uncertain environments.
+</p>
+
+<p id="ch8">
+<b>Chapter 8: Learning-Based Robot Manipulation</b><br><br>
+Manipulation involves interacting with objects of varying shapes, weights, and dynamics. Learning-based methods enable robots to acquire manipulation skills from experience or demonstrations rather than relying solely on analytic models.<br><br>
+Let a robot arm have $n$ joints with joint positions $\mathbf{q} \in \mathbb{R}^n$ and velocities $\dot{\mathbf{q}}$. An object state is $\mathbf{o} \in \mathbb{R}^m$, and the combined state is:
+
+\[
+\mathbf{s} = \begin{bmatrix} \mathbf{q} \\ \dot{\mathbf{q}} \\ \mathbf{o} \end{bmatrix}.
+\]
+
+A policy $\pi_\theta$ maps states to actions:
+
+\[
+\mathbf{u} = \pi_\theta(\mathbf{s}).
+\]
+
+The objective is to maximize cumulative reward:
+
+\[
+J(\theta) = \mathbb{E} \Bigg[ \sum_{t=0}^{T} \gamma^t r(\mathbf{s}_t, \mathbf{u}_t) \Bigg],
+\]
+
+where $r$ evaluates task success, such as grasp stability or trajectory tracking. Neural networks can learn dynamics:
+
+\[
+\mathbf{o}_{t+1} = f_o(\mathbf{o}_t, \mathbf{u}_t) + \boldsymbol{\epsilon},
+\]
+
+with $\boldsymbol{\epsilon}$ representing model errors. Imitation learning uses expert data $\mathcal{D} = \{(\mathbf{s}_i, \mathbf{u}_i)\}$ to minimize:
+
+\[
+\mathcal{L}(\theta) = \frac{1}{|\mathcal{D}|} \sum_{i=1}^{|\mathcal{D}|} \|\pi_\theta(\mathbf{s}_i) - \mathbf{u}_i\|^2.
+\]
+
+Combining imitation and reinforcement learning improves policy generalization and robustness.
+</p>
+
+<p id="ch9">
+<b>Chapter 9: Multi-Robot Systems and Coordination</b><br><br>
+Multi-robot systems involve multiple agents collaborating to accomplish tasks efficiently. Each robot $i$ has state $\mathbf{x}_i$ and control $\mathbf{u}_i$:
+
+\[
+\mathbf{x}_i \in \mathbb{R}^n, \quad \mathbf{u}_i \in \mathbb{R}^m, \quad i=1,\dots,N.
+\]
+
+Joint state and action vectors:
+
+\[
+\mathbf{X} = \begin{bmatrix} \mathbf{x}_1 \\ \vdots \\ \mathbf{x}_N \end{bmatrix}, \quad
+\mathbf{U} = \begin{bmatrix} \mathbf{u}_1 \\ \vdots \\ \mathbf{u}_N \end{bmatrix}.
+\]
+
+The global reward can decompose into local rewards $r_i$:
+
+\[
+R(\mathbf{X}, \mathbf{U}) = \sum_{i=1}^{N} r_i(\mathbf{x}_i, \mathbf{u}_i, \mathbf{x}_{\mathcal{N}_i}),
+\]
+
+with $\mathcal{N}_i$ representing neighboring robots. Consensus algorithms ensure coordination:
+
+\[
+\dot{\mathbf{x}}_i = - \sum_{j \in \mathcal{N}_i} (\mathbf{x}_i - \mathbf{x}_j), \quad
+\dot{\mathbf{X}} = - L \mathbf{X},
+\]
+
+where $L$ is the graph Laplacian encoding connectivity. Multi-agent reinforcement learning (MARL) allows decentralized policy optimization:
+
+\[
+\nabla_{\theta_i} J_i(\theta_i) = \mathbb{E}_{\pi_{\theta_1}, \dots, \pi_{\theta_N}} 
+\Big[ \nabla_{\theta_i} \log \pi_{\theta_i}(\mathbf{u}_i \mid \mathbf{x}_i) R_i \Big].
+\]
+
+Safety constraints maintain minimum distances:
+
+\[
+h_{ij}(\mathbf{x}_i, \mathbf{x}_j) = \|\mathbf{p}_i - \mathbf{p}_j\|^2 - d_\text{min}^2 \ge 0, \quad
+\dot{h}_{ij} + \alpha h_{ij} \ge 0.
+\]
+</p>
+
+<p id="ch10">
+<b>Chapter 10: Safety, Ethics, and Human-Robot Interaction</b><br><br>
+Safety and ethical considerations are critical as robots increasingly interact with humans. Safety constraints can be formalized using barrier functions and control limits:
+
+\[
+h(\mathbf{x}) \ge 0, \quad \dot{h}(\mathbf{x}, \mathbf{u}) + \alpha h(\mathbf{x}) \ge 0,
+\]
+
+ensuring safe operation. Human-robot interaction (HRI) requires modeling human behavior probabilistically:
+
+\[
+p(\mathbf{u}_h \mid \mathbf{s}_h, \mathbf{s}_r),
+\]
+
+where $\mathbf{u}_h$ is the human action and $\mathbf{s}_r$ the robot state. Robots adapt behavior based on predictions of human intent to minimize collisions and optimize collaboration. Ethical considerations include fairness, privacy, and explainability.
+</p>
+
+<p id="ch11">
+<b>Chapter 11: Worked Examples and Exercises</b><br><br>
+This chapter provides practical examples to apply theory. For example, consider a 2-DOF planar robot arm with dynamics:
+
+\[
+\mathbf{M}(\mathbf{q}) \ddot{\mathbf{q}} + \mathbf{C}(\mathbf{q}, \dot{\mathbf{q}}) \dot{\mathbf{q}} + \mathbf{G}(\mathbf{q}) = \boldsymbol{\tau}.
+\]
+
+Exercise: Compute $\boldsymbol{\tau}$ for a desired trajectory $\mathbf{q}_d(t)$ using inverse dynamics. Another example: implement a Kalman filter to fuse IMU and LiDAR data for localization. Students are encouraged to simulate multi-robot consensus and MARL scenarios.
+</p>
+
+<p id="ch12">
+<b>Chapter 12: Computational Tools and Simulation in Robotics</b><br><br>
+Simulation and computational tools are essential for testing algorithms before deploying them on real robots. Popular tools include ROS, Gazebo, Webots, and MATLAB/Simulink. Dynamics simulation involves integrating:
+
+\[
+\mathbf{x}_{t+1} = f(\mathbf{x}_t, \mathbf{u}_t),
+\]
+
+with physics engines calculating contact forces and collision responses. Optimization libraries and machine learning frameworks (PyTorch, TensorFlow) allow implementing RL, imitation learning, and deep perception models. High-fidelity simulation ensures safe, efficient development and deployment of robotic systems.
+</p>
